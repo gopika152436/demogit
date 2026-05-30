@@ -1,0 +1,113 @@
+{% block content %}
+
+<style>
+
+    body{
+        font-family: Arial, sans-serif;
+        background: #f4f6f9;
+        margin: 0;
+        padding: 0;
+    }
+
+    .delete-container{
+        width: 420px;
+        margin: 80px auto;
+        background: #fff;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        text-align: center;
+    }
+
+    .delete-container h2{
+        color: #333;
+        margin-bottom: 20px;
+    }
+
+    .delete-container p{
+        color: #555;
+        margin: 10px 0;
+        font-size: 14px;
+    }
+
+    .danger-text{
+        color: #dc3545;
+        font-weight: bold;
+    }
+
+    .btn-group{
+        margin-top: 25px;
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+    }
+
+    .btn{
+        text-decoration: none;
+        padding: 10px 16px;
+        border-radius: 6px;
+        border: none;
+        cursor: pointer;
+        font-size: 14px;
+        transition: 0.3s;
+    }
+
+    .btn-danger{
+        background: #dc3545;
+        color: white;
+    }
+
+    .btn-danger:hover{
+        background: #b02a37;
+    }
+
+    .btn-cancel{
+        background: #6c757d;
+        color: white;
+        display: inline-block;
+    }
+
+    .btn-cancel:hover{
+        background: #545b62;
+    }
+
+</style>
+
+
+<div class="delete-container">
+
+    <h2>Confirm Delete</h2>
+
+    <p>
+        Are you sure you want to delete <strong>{{ obj }}</strong>?
+    </p>
+
+    <p>
+        Type: <strong>{{ type }}</strong>
+    </p>
+
+    <p class="danger-text">
+        This action cannot be undone.
+    </p>
+
+    <form method="post">
+
+        {% csrf_token %}
+
+        <div class="btn-group">
+
+            <button type="submit" class="btn btn-danger">
+                Yes, Delete
+            </button>
+
+            <a href="javascript:history.back()" class="btn btn-cancel">
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

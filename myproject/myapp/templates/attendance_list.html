@@ -1,0 +1,70 @@
+{% block title %}Attendance{% endblock %}
+
+{% block content %}
+<h2>Attendance</h2>
+
+<form method="get">
+  <label>
+    Filter by Date:
+    <input type="date" name="date" value="{{ date_filter }}">
+  </label>
+
+  <button type="submit">Filter</button>
+
+  <a href="{% url 'attendance_add' %}">
+    Mark Attendance
+  </a>
+</form>
+
+<p>
+  Showing records for:
+  <strong>{{ date_filter }}</strong>
+</p>
+
+<table border="1" cellpadding="5">
+  <thead>
+    <tr>
+      <th>Employee</th>
+      <th>Department</th>
+      <th>Check In</th>
+      <th>Check Out</th>
+      <th>Status</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    {% for r in records %}
+    <tr>
+      <td>
+        <a href="{% url 'emp_display' r.employee.pk %}">
+          {{ r.employee.first_name }} {{ r.employee.last_name }}
+        </a>
+      </td>
+
+      <td>{{ r.employee.dept.name }}</td>
+
+      <td>{{ r.first_date|date:"d M Y H:i" }}</td>
+
+      <td>{{ r.end_date|date:"H:i" }}</td>
+
+      <td>{{ r.status }}</td>
+
+      <td>
+        <a href="{% url 'attendance_edit' r.pk %}">Edit</a>
+        |
+        <a href="{% url 'attendance_delete' r.pk %}">Delete</a>
+      </td>
+    </tr>
+
+    {% empty %}
+    <tr>
+      <td colspan="6">
+        No attendance records for this date.
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}

@@ -1,0 +1,294 @@
+
+{% block title %}All Assignments{% endblock %}
+
+{% block content %}
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f6f9;
+}
+
+/* Heading */
+h2{
+    color:#333;
+    margin-bottom:20px;
+}
+
+/* Info Box */
+.info-box{
+    background:#e9f5ff;
+    border-left:5px solid #007bff;
+    padding:15px;
+    margin-bottom:20px;
+    border-radius:6px;
+    color:#333;
+}
+
+/* Search Bar */
+.search-bar{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    align-items:center;
+    background:#fff;
+    padding:15px;
+    border-radius:8px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.08);
+    margin-bottom:20px;
+}
+
+.search-bar label{
+    font-weight:bold;
+    color:#444;
+}
+
+.search-bar select{
+    padding:8px;
+    border:1px solid #ccc;
+    border-radius:5px;
+    min-width:180px;
+}
+
+/* Buttons */
+.btn{
+    padding:8px 14px;
+    border:none;
+    border-radius:5px;
+    text-decoration:none;
+    color:white;
+    background:#6c757d;
+    transition:0.3s;
+    font-size:14px;
+    cursor:pointer;
+}
+
+.btn:hover{
+    opacity:0.9;
+}
+
+.btn-primary{
+    background:#007bff;
+}
+
+.btn-warning{
+    background:#ffc107;
+    color:#000;
+}
+
+.btn-danger{
+    background:#dc3545;
+}
+
+.btn-sm{
+    padding:6px 10px;
+    font-size:13px;
+}
+
+/* Table */
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:#fff;
+    box-shadow:0 2px 10px rgba(0,0,0,0.08);
+    border-radius:8px;
+    overflow:hidden;
+}
+
+thead{
+    background:#007bff;
+    color:white;
+}
+
+th, td{
+    padding:12px;
+    text-align:left;
+    border-bottom:1px solid #ddd;
+    vertical-align:top;
+}
+
+tbody tr:hover{
+    background:#f8fbff;
+}
+
+/* Links */
+td a{
+    color:#007bff;
+    text-decoration:none;
+    font-weight:500;
+}
+
+td a:hover{
+    text-decoration:underline;
+}
+
+/* Badges */
+.badge{
+    padding:5px 10px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:bold;
+    display:inline-block;
+}
+
+.badge-green{
+    background:#d4edda;
+    color:#155724;
+}
+
+.badge-yellow{
+    background:#fff3cd;
+    color:#856404;
+}
+
+/* Responsive */
+@media(max-width:768px){
+    .search-bar{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    table{
+        display:block;
+        overflow-x:auto;
+    }
+}
+</style>
+
+<h2>Project Assignments</h2>
+
+<div class="info-box">
+  This page shows all employee–project assignments.
+  Use <strong>Update Status</strong> to edit work progress, role, remarks, and dates.
+  Use <strong>Remove</strong> to delete an assignment.
+  To create a new assignment use
+  <a href="{% url 'project_assign' %}">Assign Employee</a>.
+</div>
+
+<!-- Filter Bar -->
+<form method="get">
+  <div class="search-bar">
+
+    <label>Project:</label>
+    <select name="project">
+      <option value="">All Projects</option>
+
+      {% for p in projects %}
+      <option value="{{ p.pk }}"
+        {% if sel_project == p.pk|stringformat:'s' %}selected{% endif %}>
+        {{ p.project_name }}
+      </option>
+      {% endfor %}
+    </select>
+
+    <label>Employee:</label>
+    <select name="employee">
+      <option value="">All Employees</option>
+
+      {% for e in employees %}
+      <option value="{{ e.pk }}"
+        {% if sel_emp == e.pk|stringformat:'s' %}selected{% endif %}>
+        {{ e.first_name }} {{ e.last_name }}
+      </option>
+      {% endfor %}
+    </select>
+
+    <button type="submit" class="btn">Filter</button>
+
+    <a href="{% url 'assignment_list' %}" class="btn">
+      Reset
+    </a>
+
+    <a href="{% url 'project_assign' %}" class="btn btn-primary">
+      + Assign Employee
+    </a>
+
+  </div>
+</form>
+
+<!-- Assignments Table -->
+<table>
+  <thead>
+    <tr>
+      <th>Employee</th>
+      <th>Project</th>
+      <th>Role</th>
+      <th>Assigned Date</th>
+      <th>Work Done</th>
+      <th>Approval Date</th>
+      <th>Finish Date</th>
+      <th>Remark</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+
+    {% for a in assignments %}
+    <tr>
+
+      <td>
+        <a href="{% url 'emp_display' a.employee.pk %}">
+          {{ a.employee.first_name }} {{ a.employee.last_name }}
+        </a>
+      </td>
+
+      <td>
+        <a href="{% url 'project_display' a.project.pk %}">
+          {{ a.project.project_name }}
+        </a>
+      </td>
+
+      <td>{{ a.role }}</td>
+
+      <td>{{ a.assigned_date }}</td>
+
+      <td>{{ a.work_done|default:"—"|truncatechars:30 }}</td>
+
+      <td>{{ a.approval_date|default:"—" }}</td>
+
+      <td>
+        {% if a.date_finish %}
+          <span class="badge badge-green">
+            {{ a.date_finish }}
+          </span>
+        {% else %}
+          <span class="badge badge-yellow">
+            Ongoing
+          </span>
+        {% endif %}
+      </td>
+
+      <td>{{ a.remark|default:"—"|truncatechars:20 }}</td>
+
+      <td>
+        <a href="{% url 'assignment_update' a.pk %}"
+           class="btn btn-sm btn-warning">
+           Update Status
+        </a>
+
+        <a href="{% url 'assignment_delete' a.pk %}"
+           class="btn btn-sm btn-danger">
+           Remove
+        </a>
+      </td>
+
+    </tr>
+
+    {% empty %}
+
+    <tr>
+      <td colspan="9">
+        No assignments found.
+        <a href="{% url 'project_assign' %}">
+          Create one?
+        </a>
+      </td>
+    </tr>
+
+    {% endfor %}
+
+  </tbody>
+</table>
+
+{% endblock %}

@@ -1,0 +1,226 @@
+{% block content %}
+
+<style>
+
+    body {
+        font-family: Arial, sans-serif;
+        background: #f0fdf4;
+        margin: 0;
+        padding: 0;
+    }
+
+    .employee-container {
+        width: 95%;
+        max-width: 1200px;
+        margin: 40px auto;
+        background: white;
+        padding: 25px;
+        border-radius: 10px;
+        border: 1px solid #a7f3d0;
+        box-shadow: 0 4px 12px rgba(5, 150, 105, 0.15);
+    }
+
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .header h2 {
+        color: #064e3b;
+        margin: 0;
+    }
+
+    .register-btn {
+        text-decoration: none;
+        background: #023a28;
+        color: white;
+        padding: 10px 16px;
+        border-radius: 6px;
+        transition: 0.3s;
+    }
+
+    .register-btn:hover {
+        background: #011d15;
+    }
+
+    .back-btn {
+        text-decoration: none;
+        background: #065f46;
+        color: white;
+        padding: 10px 16px;
+        border-radius: 6px;
+        transition: 0.3s;
+    }
+
+    .back-btn:hover {
+        background: #047857;
+    }
+
+    .total-count {
+        margin-bottom: 20px;
+        color: #065f46;
+        font-weight: bold;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        overflow: hidden;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(5, 150, 105, 0.1);
+        background: white;
+    }
+
+    table thead {
+        background: #064e3b;
+        color: white;
+    }
+
+    table th,
+    table td {
+        padding: 12px;
+        border: 1px solid #d1fae5;
+        text-align: left;
+        font-size: 14px;
+    }
+
+    table tbody tr:nth-child(even) {
+        background: #f0fdf4;
+    }
+
+    table tbody tr:hover {
+        background: #dcfce7;
+    }
+
+    .action-btn {
+        text-decoration: none;
+        padding: 6px 10px;
+        border-radius: 5px;
+        color: white;
+        font-size: 13px;
+        margin-right: 5px;
+        transition: 0.3s;
+    }
+
+    .view-btn {
+        background: #023a28;
+    }
+
+    .view-btn:hover {
+        background: #011d15;
+    }
+
+    .edit-btn {
+        background: #065f46;
+    }
+
+    .edit-btn:hover {
+        background: #047857;
+    }
+
+    .delete-btn {
+        background: #dc2626;
+    }
+
+    .delete-btn:hover {
+        background: #b91c1c;
+    }
+
+    .empty-message {
+        text-align: center;
+        padding: 20px;
+        color: #065f46;
+    }
+
+    .empty-message a {
+        color: #023a28;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .empty-message a:hover {
+        text-decoration: underline;
+    }
+
+</style>
+
+
+<div class="employee-container">
+
+    <div class="header">
+
+        <h2>Employee List</h2>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="{% url 'emp_reg' %}" class="register-btn">
+                + Register Employee
+            </a>
+
+            <a href="{% url 'emp_dashboard' %}" class="back-btn">
+                ← Back to Dashboard
+            </a>
+        </div>
+
+    </div>
+
+    <p class="total-count">
+        Total: {{ employees.count }} employee(s)
+    </p>
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Department</th>
+                <th>Hire Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for emp in employees %}
+
+            <tr>
+                <td>{{ emp.emp_id }}</td>
+                <td>{{ emp.first_name }}</td>
+                <td>{{ emp.last_name }}</td>
+                <td>{{ emp.email }}</td>
+                <td>{{ emp.phone }}</td>
+                <td>{{ emp.dept.name }}</td>
+                <td>{{ emp.hire_date }}</td>
+
+                <td>
+                    <a href="{% url 'emp_display' emp.pk %}" class="action-btn view-btn">View</a>
+                    <a href="{% url 'emp_edit' emp.pk %}" class="action-btn edit-btn">Edit</a>
+                    <a href="{% url 'emp_delete' emp.pk %}" class="action-btn delete-btn">Delete</a>
+                </td>
+            </tr>
+
+            {% empty %}
+
+            <tr>
+                <td colspan="8" class="empty-message">
+                    No employees found.<br><br>
+                    <a href="{% url 'emp_reg' %}">Register one?</a>
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

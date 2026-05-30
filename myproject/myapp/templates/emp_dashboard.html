@@ -1,0 +1,343 @@
+{% extends 'home.html' %}
+
+{% block content %}
+
+<style>
+
+    body{
+        font-family: Arial, sans-serif;
+        background: #f4f6f9;
+        margin: 0;
+        padding: 0;
+    }
+
+    .dashboard-container{
+        width: 95%;
+        max-width: 1200px;
+        margin: 30px auto;
+    }
+
+    .dashboard-header{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+    }
+
+    .dashboard-header h2{
+        color: #333;
+    }
+
+    .logout{
+        text-decoration: none;
+        background: #dc3545;
+        color: white;
+        padding: 10px 18px;
+        border-radius: 6px;
+        transition: 0.3s;
+    }
+
+    .logout:hover{
+        background: #b02a37;
+    }
+
+    .stats-grid{
+        display: grid;
+        grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+    }
+
+    .stat-card{
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        text-align: center;
+    }
+
+    .stat-card h3{
+        margin: 0;
+        color: #555;
+        font-size: 18px;
+    }
+
+    .stat-card p{
+        font-size: 28px;
+        font-weight: bold;
+        color: #007bff;
+        margin-top: 10px;
+    }
+
+    .section{
+        background: white;
+        padding: 20px;
+        margin-bottom: 30px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+
+    .section h3{
+        margin-bottom: 20px;
+        color: #333;
+    }
+
+    .quick-actions{
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .quick-actions a{
+        text-decoration: none;
+        background: #007bff;
+        color: white;
+        padding: 12px 18px;
+        border-radius: 6px;
+        transition: 0.3s;
+    }
+
+    .quick-actions a:hover{
+        background: #0056b3;
+    }
+
+    table{
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    table thead{
+        background: #007bff;
+        color: white;
+    }
+
+    table th,
+    table td{
+        padding: 12px;
+        border: 1px solid #ddd;
+        text-align: left;
+    }
+
+    table tbody tr:nth-child(even){
+        background: #f9f9f9;
+    }
+
+    table tbody tr:hover{
+        background: #f1f1f1;
+    }
+
+    .table-btn{
+        text-decoration: none;
+        background: #28a745;
+        color: white;
+        padding: 6px 12px;
+        border-radius: 5px;
+        font-size: 14px;
+    }
+
+    .table-btn:hover{
+        background: #1e7e34;
+    }
+
+</style>
+
+
+<div class="dashboard-container">
+
+    <div class="dashboard-header">
+        <h2>Admin Dashboard</h2>
+
+        <a href="{% url 'admin_logout' %}" class="logout">
+            Logout ({{ request.session.admin_email }})
+        </a>
+    </div>
+
+
+    <!-- Statistics -->
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <h3>Total Employees</h3>
+            <p>{{ total_employees }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Total Departments</h3>
+            <p>{{ total_departments }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Total Projects</h3>
+            <p>{{ total_projects }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Pending Leaves</h3>
+            <p>{{ pending_leaves }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Present Today</h3>
+            <p>{{ present_today }}</p>
+        </div>
+
+    </div>
+
+
+    <!-- Quick Actions -->
+
+    <div class="section">
+
+        <h3>Quick Actions</h3>
+
+        <div class="quick-actions">
+
+            <a href="{% url 'emp_reg' %}">
+                Register Employee
+            </a>
+
+            <a href="{% url 'dept_add' %}">
+                Add Department
+            </a>
+
+            <a href="{% url 'project_add' %}">
+                New Project
+            </a>
+
+            <a href="{% url 'attendance_list' %}">
+                Attendance
+            </a>
+
+            <a href="{% url 'leave_list' %}">
+                Leave
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- Recently Joined Employees -->
+
+    <div class="section">
+
+        <h3>Recently Joined Employees</h3>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Department</th>
+                    <th>Hire Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for emp in recent_employees %}
+
+                <tr>
+
+                    <td>
+                        {{ emp.first_name }} {{ emp.last_name }}
+                    </td>
+
+                    <td>{{ emp.email }}</td>
+
+                    <td>{{ emp.dept.name }}</td>
+
+                    <td>{{ emp.hire_date }}</td>
+
+                    <td>
+                        <a href="{% url 'emp_display' emp.pk %}" class="table-btn">
+                            View
+                        </a>
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="5">
+                        No employees yet.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <!-- Pending Leave Requests -->
+
+    <div class="section">
+
+        <h3>Pending Leave Requests</h3>
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Employee</th>
+                    <th>Leave Type</th>
+                    <th>From</th>
+                    <th>To</th>
+                    <th>Action</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for leave in recent_leaves %}
+
+                <tr>
+
+                    <td>
+                        {{ leave.employee.first_name }}
+                        {{ leave.employee.last_name }}
+                    </td>
+
+                    <td>{{ leave.leave_type }}</td>
+
+                    <td>{{ leave.start_date }}</td>
+
+                    <td>{{ leave.end_date }}</td>
+
+                    <td>
+                        <a href="{% url 'leave_edit' leave.pk %}" class="table-btn">
+                            Update
+                        </a>
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="5">
+                        No pending leaves.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

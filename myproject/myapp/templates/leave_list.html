@@ -1,0 +1,83 @@
+{% block title %}Leave Requests{% endblock %}
+
+{% block content %}
+<h2>Leave Requests</h2>
+
+<form method="get">
+  <label>Filter by Status:</label>
+
+  <select name="status">
+    <option value="">All Statuses</option>
+
+    <option value="Pending"
+      {% if status == 'Pending' %}selected{% endif %}>
+      Pending
+    </option>
+
+    <option value="Approved"
+      {% if status == 'Approved' %}selected{% endif %}>
+      Approved
+    </option>
+
+    <option value="Rejected"
+      {% if status == 'Rejected' %}selected{% endif %}>
+      Rejected
+    </option>
+  </select>
+
+  <button type="submit">Filter</button>
+
+  <a href="{% url 'leave_add' %}">
+    Apply Leave
+  </a>
+</form>
+
+<br>
+
+<table border="1" cellpadding="5">
+  <thead>
+    <tr>
+      <th>Employee</th>
+      <th>Leave Type</th>
+      <th>From</th>
+      <th>To</th>
+      <th>Status</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    {% for l in leaves %}
+    <tr>
+      <td>
+        <a href="{% url 'emp_display' l.employee.pk %}">
+          {{ l.employee.first_name }} {{ l.employee.last_name }}
+        </a>
+      </td>
+
+      <td>{{ l.leave_type }}</td>
+
+      <td>{{ l.start_date }}</td>
+
+      <td>{{ l.end_date }}</td>
+
+      <td>{{ l.status }}</td>
+
+      <td>
+        <a href="{% url 'leave_edit' l.pk %}">Edit</a>
+        |
+        <a href="{% url 'leave_delete' l.pk %}">Delete</a>
+      </td>
+    </tr>
+
+    {% empty %}
+    <tr>
+      <td colspan="6">
+        No leave records found.
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}

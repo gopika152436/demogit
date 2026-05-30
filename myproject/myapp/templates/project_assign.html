@@ -1,0 +1,116 @@
+
+{% block content %}
+
+<h2>Assign Employee to Project</h2>
+
+<form method="post">
+
+    {% csrf_token %}
+
+    {% if form.non_field_errors %}
+
+        {% for e in form.non_field_errors %}
+            <p>{{ e }}</p>
+        {% endfor %}
+
+    {% endif %}
+
+    <p>
+        <label>Employee</label><br>
+
+        {{ form.employee }}
+
+        {% if form.employee.errors %}
+            <br>
+            <small>{{ form.employee.errors.0 }}</small>
+        {% endif %}
+    </p>
+
+    <p>
+        <label>Project</label><br>
+
+        {{ form.project }}
+
+        {% if form.project.errors %}
+            <br>
+            <small>{{ form.project.errors.0 }}</small>
+        {% endif %}
+    </p>
+
+    <p>
+        <label>Assigned Date</label><br>
+
+        {{ form.assigned_date }}
+
+        {% if form.assigned_date.errors %}
+            <br>
+            <small>{{ form.assigned_date.errors.0 }}</small>
+        {% endif %}
+    </p>
+
+    <p>
+        <label>Role</label><br>
+
+        {{ form.role }}
+
+        {% if form.role.errors %}
+            <br>
+            <small>{{ form.role.errors.0 }}</small>
+        {% endif %}
+    </p>
+
+    <p>
+        <label>Approval Date (optional)</label><br>
+
+        {{ form.approval_date }}
+
+        {% if form.approval_date.errors %}
+            <br>
+            <small>{{ form.approval_date.errors.0 }}</small>
+        {% endif %}
+    </p>
+
+    <p>
+        <label>Work Done (optional)</label><br>
+
+        {{ form.work_done }}
+
+        {% if form.work_done.errors %}
+            <br>
+            <small>{{ form.work_done.errors.0 }}</small>
+        {% endif %}
+    </p>
+
+    <p>
+        <label>Finish Date (optional)</label><br>
+
+        {{ form.date_finish }}
+
+        {% if form.date_finish.errors %}
+            <br>
+            <small>{{ form.date_finish.errors.0 }}</small>
+        {% endif %}
+    </p>
+
+    <p>
+        <label>Remark (optional)</label><br>
+
+        {{ form.remark }}
+
+        {% if form.remark.errors %}
+            <br>
+            <small>{{ form.remark.errors.0 }}</small>
+        {% endif %}
+    </p>
+
+    <button type="submit">
+        Assign Employee
+    </button>
+
+    <a href="{% url 'project_list' %}">
+        Cancel
+    </a>
+
+</form>
+
+{% endblock %}

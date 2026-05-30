@@ -1,0 +1,48 @@
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<h2>{{ title }}</h2>
+
+<form method="post">
+  {% csrf_token %}
+
+  <p>
+    <label>Employee</label><br>
+    {{ form.employee }}
+
+    {% if form.employee.errors %}
+      <div>
+        {{ form.employee.errors.0 }}
+      </div>
+    {% endif %}
+  </p>
+
+  <p>
+    <label>Check In (Date and Time)</label><br>
+    {{ form.first_date }}
+  </p>
+
+  <p>
+    <label>Check Out (Date and Time)</label><br>
+    {{ form.end_date }}
+  </p>
+
+  <p>
+    <label>Status</label><br>
+    {{ form.status }}
+
+    {% if form.status.errors %}
+      <div>
+        {{ form.status.errors.0 }}
+      </div>
+    {% endif %}
+  </p>
+
+  <button type="submit">Save</button>
+
+  <a href="{% url 'attendance_list' %}">
+    Cancel
+  </a>
+</form>
+
+{% endblock %}

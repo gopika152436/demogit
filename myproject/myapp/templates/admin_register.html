@@ -1,0 +1,154 @@
+{% block title %}Admin Registration{% endblock %}
+
+{% block content %}
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f0fdf4;
+        margin: 0;
+        padding: 0;
+    }
+
+    .login-container {
+        width: 400px;
+        margin: 80px auto;
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(5, 150, 105, 0.15);
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #064e3b;
+    }
+
+    form p {
+        margin-bottom: 18px;
+    }
+
+    label {
+        font-weight: bold;
+        color: #065f46;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        margin-top: 6px;
+        border: 1px solid #a7f3d0;
+        border-radius: 6px;
+        font-size: 15px;
+        box-sizing: border-box;
+    }
+
+    input:focus {
+        border-color: #10b981;
+        outline: none;
+        box-shadow: 0 0 5px rgba(16, 185, 129, 0.3);
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        background: #023a28;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #011d15;
+    }
+
+    a {
+        display: block;
+        text-align: center;
+        margin-top: 15px;
+        text-decoration: none;
+        color: #092d22;
+    }
+
+    a:hover {
+        text-decoration: underline;
+        color: #256a57;
+    }
+
+    span,
+    p {
+        color: #dc2626;
+        font-size: 14px;
+    }
+</style>
+
+<div class="login-container">
+
+    <h2>Admin Registration</h2>
+
+    <form method="post">
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            {% for error in form.non_field_errors %}
+                <p>{{ error }}</p>
+            {% endfor %}
+        {% endif %}
+
+        <p>
+            <label for="{{ form.email.id_for_label }}">
+                Email Address
+            </label><br>
+
+            {{ form.email }}
+
+            {% if form.email.errors %}
+                {% for error in form.email.errors %}
+                    <span>{{ error }}</span>
+                {% endfor %}
+            {% endif %}
+        </p>
+
+        <p>
+            <label for="{{ form.password.id_for_label }}">
+                Password
+            </label><br>
+
+            {{ form.password }}
+
+            {% if form.password.errors %}
+                {% for error in form.password.errors %}
+                    <span>{{ error }}</span>
+                {% endfor %}
+            {% endif %}
+        </p>
+
+        <p>
+            <label for="{{ form.confirm.id_for_label }}">
+                Confirm Password
+            </label><br>
+
+            {{ form.confirm }}
+
+            {% if form.confirm.errors %}
+                {% for error in form.confirm.errors %}
+                    <span>{{ error }}</span>
+                {% endfor %}
+            {% endif %}
+        </p>
+
+        <button type="submit">Create Account</button>
+
+        <a href="{% url 'admin_login' %}">
+            Already have account? Login
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}

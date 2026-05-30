@@ -1,0 +1,273 @@
+{% block title %}{{ emp.first_name }} {{ emp.last_name }}{% endblock %}
+
+{% block content %}
+
+<style>
+
+    body{
+        font-family: Arial, sans-serif;
+        background: #f4f6f9;
+        margin: 0;
+        padding: 0;
+    }
+
+    .profile-container{
+        width: 95%;
+        max-width: 1100px;
+        margin: 40px auto;
+    }
+
+    .card{
+        background: #fff;
+        padding: 25px;
+        margin-bottom: 25px;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    h2, h3{
+        color: #333;
+        margin-bottom: 15px;
+    }
+
+    table{
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th, td{
+        border: 1px solid #ddd;
+        padding: 12px;
+        text-align: left;
+    }
+
+    th{
+        background: #007bff;
+        color: white;
+    }
+
+    tr:nth-child(even){
+        background: #f9f9f9;
+    }
+
+    tr:hover{
+        background: #f1f1f1;
+    }
+
+    .btn{
+        display: inline-block;
+        padding: 10px 14px;
+        border-radius: 6px;
+        text-decoration: none;
+        color: white;
+        font-size: 14px;
+        margin-right: 8px;
+    }
+
+    .btn-primary{ background: #007bff; }
+    .btn-primary:hover{ background: #0056b3; }
+
+    .btn-danger{ background: #dc3545; }
+    .btn-danger:hover{ background: #b02a37; }
+
+    .btn-secondary{ background: #6c757d; }
+    .btn-secondary:hover{ background: #545b62; }
+
+    .badge{
+        padding: 4px 8px;
+        border-radius: 5px;
+        color: white;
+        font-size: 12px;
+    }
+
+    .badge-green{ background: #28a745; }
+    .badge-red{ background: #dc3545; }
+    .badge-yellow{ background: #ffc107; color: black; }
+
+</style>
+
+
+<div class="profile-container">
+
+    <!-- Employee Info -->
+    <div class="card">
+
+        <h2>Employee Profile</h2>
+
+        <table>
+            <tr>
+                <th>Employee ID</th>
+                <td>{{ emp.emp_id }}</td>
+            </tr>
+
+            <tr>
+                <th>Full Name</th>
+                <td>{{ emp.first_name }} {{ emp.last_name }}</td>
+            </tr>
+
+            <tr>
+                <th>Email</th>
+                <td>{{ emp.email }}</td>
+            </tr>
+
+            <tr>
+                <th>Phone</th>
+                <td>{{ emp.phone }}</td>
+            </tr>
+
+            <tr>
+                <th>Department</th>
+                <td>{{ emp.dept.name }}</td>
+            </tr>
+
+            <tr>
+                <th>Hire Date</th>
+                <td>{{ emp.hire_date }}</td>
+            </tr>
+        </table>
+
+        <br>
+
+        <a href="{% url 'emp_edit' emp.pk %}" class="btn btn-primary">Edit</a>
+        <a href="{% url 'emp_delete' emp.pk %}" class="btn btn-danger">Delete</a>
+        <a href="{% url 'emp_list' %}" class="btn btn-secondary">Back</a>
+
+    </div>
+
+
+    <!-- Attendance -->
+    <div class="card">
+
+        <h3>Attendance Records</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Check In</th>
+                    <th>Check Out</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for a in attendance %}
+                <tr>
+                    <td>{{ a.first_date|date:"d M Y H:i" }}</td>
+                    <td>{{ a.end_date|date:"d M Y H:i" }}</td>
+                    <td>{{ a.status }}</td>
+                    <td>
+                        <a href="{% url 'attendance_edit' a.pk %}" class="btn btn-primary">Edit</a>
+                        <a href="{% url 'attendance_delete' a.pk %}" class="btn btn-danger">Del</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="4">No attendance records</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+
+
+    <!-- Projects -->
+    <div class="card">
+
+        <h3>Project Assignments</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Project</th>
+                    <th>Role</th>
+                    <th>Assigned Date</th>
+                    <th>Work Done</th>
+                    <th>Finish Date</th>
+                    <th>Remark</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for ep in projects %}
+                <tr>
+                    <td>{{ ep.project.project_name }}</td>
+                    <td>{{ ep.role }}</td>
+                    <td>{{ ep.assigned_date }}</td>
+                    <td>{{ ep.work_done|default:"-" }}</td>
+                    <td>{{ ep.date_finish|default:"Ongoing" }}</td>
+                    <td>{{ ep.remark|default:"-" }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="6">No projects assigned</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+
+
+    <!-- Leave -->
+    <div class="card">
+
+        <h3>Leave History</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Leave Type</th>
+                    <th>From</th>
+                    <th>To</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for leave in leaves %}
+                <tr>
+                    <td>{{ leave.leave_type }}</td>
+                    <td>{{ leave.start_date }}</td>
+                    <td>{{ leave.end_date }}</td>
+                    <td>{{ leave.status }}</td>
+                    <td>
+                        <a href="{% url 'leave_edit' leave.pk %}" class="btn btn-primary">Edit</a>
+                        <a href="{% url 'leave_delete' leave.pk %}" class="btn btn-danger">Del</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="5">No leave records</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+
+
+    <!-- Salary -->
+    <div class="card">
+
+        <h3>Salary Records</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Salary Amount</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for sal in salaries %}
+                <tr>
+                    <td>Rs. {{ sal.salary }}</td>
+                </tr>
+                {% empty %}
+                <tr><td>No salary records</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,59 @@
+
+{% block title %}
+Department List
+{% endblock %}
+
+{% block content %}
+
+<h2>Departments</h2>
+
+<p>
+    Total: {{ depts.count }} department(s)
+</p>
+
+<p>
+    <a href="{% url 'dept_add' %}">Add Department</a>
+</p>
+
+<table border="1" cellpadding="8">
+
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Department Name</th>
+            <th>Total Employees</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        {% for d in depts %}
+        <tr>
+
+            <td>{{ d.dept_id }}</td>
+            <td>{{ d.name }}</td>
+            <td>{{ d.emp_count }}</td>
+
+            <td>
+                <a href="{% url 'dept_edit' d.pk %}">Edit</a>
+                |
+                <a href="{% url 'dept_delete' d.pk %}">Delete</a>
+            </td>
+
+        </tr>
+
+        {% empty %}
+        <tr>
+            <td colspan="4">
+                No departments found.
+                <a href="{% url 'dept_add' %}">Add one</a>
+            </td>
+        </tr>
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% endblock %}

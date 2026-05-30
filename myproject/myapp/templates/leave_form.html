@@ -1,0 +1,68 @@
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<h2>{{ title }}</h2>
+
+<form method="post">
+  {% csrf_token %}
+
+  {% if form.non_field_errors %}
+    <div>
+      {% for e in form.non_field_errors %}
+        {{ e }}
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <p>
+    <label>Employee</label><br>
+    {{ form.employee }}
+
+    {% if form.employee.errors %}
+      <div>
+        {{ form.employee.errors.0 }}
+      </div>
+    {% endif %}
+  </p>
+
+  <p>
+    <label>Leave Type</label><br>
+    {{ form.leave_type }}
+
+    {% if form.leave_type.errors %}
+      <div>
+        {{ form.leave_type.errors.0 }}
+      </div>
+    {% endif %}
+  </p>
+
+  <p>
+    <label>Start Date</label><br>
+    {{ form.start_date }}
+  </p>
+
+  <p>
+    <label>End Date</label><br>
+    {{ form.end_date }}
+
+    {% if form.end_date.errors %}
+      <div>
+        {{ form.end_date.errors.0 }}
+      </div>
+    {% endif %}
+  </p>
+
+  <p>
+    <label>Status</label><br>
+    {{ form.status }}
+  </p>
+
+  <button type="submit">Save</button>
+
+  <a href="{% url 'leave_list' %}">
+    Cancel
+  </a>
+</form>
+
+{% endblock %}

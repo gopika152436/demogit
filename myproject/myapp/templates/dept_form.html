@@ -1,0 +1,36 @@
+
+
+{% block title %}
+{{ title }}
+{% endblock %}
+
+{% block content %}
+
+<h2>{{ title }}</h2>
+
+<form method="post">
+
+    {% csrf_token %}
+
+    {% if form.non_field_errors %}
+        {% for e in form.non_field_errors %}
+            <p>{{ e }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <p>
+        <label>Department Name</label><br>
+        {{ form.name }}
+
+        {% for error in form.name.errors %}
+            <br><small>{{ error }}</small>
+        {% endfor %}
+    </p>
+
+    <button type="submit">Save</button>
+
+    <a href="{% url 'dept_list' %}">Cancel</a>
+
+</form>
+
+{% endblock %}
